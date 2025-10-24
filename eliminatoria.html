@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🏆 Cufa's Cup - Fase Eliminatoria</title>
+  <style>
+    /* ===== CUFA'S CUP - DISEÑO BLANCO, GRIS Y DORADO ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e8e8e8 0%, #f5f5f5 50%, #e0e0e0 100%);
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      min-height: 100vh;
+      color: #2c2c2c;
+    }
+
+    .header {
+      background: linear-gradient(180deg, #ffffff 0%, #f8f8f8 100%);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      border-bottom: 3px solid #d4af37;
+    }
+
+    .banner-container {
+      position: relative;
+      width: 100%;
+      max-height: 200px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+      padding: 20px;
+    }
+
+    .banner-container img {
+      max-width: 100%;
+      height: auto;
+      opacity: 0.3;
+    }
+
+    .title-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 2;
+    }
+
+    .title-overlay h1 {
+      font-size: 48px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #d4af37 0%, #f4d03f 50%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+      letter-spacing: 2px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px;
+      background: #ffffff;
+    }
+
+    .nav-tabs button {
+      padding: 12px 30px;
+      font-size: 16px;
+      font-weight: 700;
+      border: 2px solid #d4af37;
+      background: #ffffff;
+      color: #2c2c2c;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-tabs button:hover {
+      background: linear-gradient(135deg, #d4af37, #f4d03f);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(212,175,55,0.4);
+    }
+
+    .nav-tabs button.active {
+      background: linear-gradient(135deg, #d4af37, #f4d03f);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(212,175,55,0.5);
+    }
+
+    .main-white {
+      max-width: 1200px;
+      margin: 40px auto;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      border: 3px solid #d4af37;
+    }
+
+    .fecha-header {
+      background: linear-gradient(135deg, #d4af37 0%, #f4d03f 50%, #d4af37 100%);
+      color: #ffffff;
+      padding: 15px 20px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      box-shadow: 0 6px 20px rgba(212,175,55,0.3);
+      text-align: center;
+    }
+
+    .fecha-header h2 {
+      font-size: 28px;
+      font-weight: 900;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .partidos-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .partido-card {
+      border: 3px solid #d4af37;
+      border-radius: 20px;
+      padding: 25px;
+      background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .partido-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(212,175,55,0.3);
+    }
+
+    .partido-card.ganador-izq .team-left {
+      border: 3px solid #d4af37;
+      background: linear-gradient(135deg, #fff8dc, #fffacd);
+    }
+
+    .partido-card.ganador-der .team-right {
+      border: 3px solid #d4af37;
+      background: linear-gradient(135deg, #fff8dc, #fffacd);
+    }
+
+    .partido-card.ganador-izq .team-right,
+    .partido-card.ganador-der .team-left {
+      opacity: 0.5;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      color: #4a4a4a;
+      margin-bottom: 12px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .meta-row strong {
+      color: #d4af37;
+      font-weight: 800;
+    }
+
+    .match-center {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px 0;
+    }
+
+    .team-left, .team-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 15px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .team-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #2c2c2c;
+      text-align: center;
+    }
+
+    .match-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: #2c2c2c;
+      text-align: center;
+      flex: 1;
+      background: linear-gradient(135deg, #d4af37, #f4d03f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .escudo {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #f5f5f5;
+      padding: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      border: 2px solid #d4af37;
+      transition: all 0.3s ease;
+    }
+
+    .escudo:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(212,175,55,0.4);
+    }
+
+    .score-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 18px;
+      gap: 25px;
+    }
+
+    .score-left, .score-right {
+      background: linear-gradient(135deg, #d4af37, #f4d03f);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 22px;
+      padding: 10px 24px;
+      border-radius: 10px;
+      min-width: 60px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(212,175,55,0.3);
+    }
+
+    .score-sep {
+      font-size: 24px;
+      color: #2c2c2c;
+      font-weight: 900;
+    }
+
+    .campeon-container {
+      margin-top: 50px;
+      text-align: center;
+    }
+
+    .campeon-card {
+      border: 4px solid #d4af37;
+      border-radius: 25px;
+      padding: 40px;
+      background: linear-gradient(135deg, #ffffff 0%, #fff8dc 100%);
+      box-shadow: 0 15px 50px rgba(212,175,55,0.4);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    .campeon-title {
+      font-size: 36px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #d4af37, #f4d03f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .campeon-escudo {
+      width: 180px;
+      height: 180px;
+      object-fit: contain;
+      border-radius: 20px;
+      background: #f5f5f5;
+      padding: 15px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      border: 3px solid #d4af37;
+      margin: 0 auto 20px;
+      display: block;
+    }
+
+    .campeon-nombre {
+      font-size: 32px;
+      font-weight: 900;
+      color: #d4af37;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .fase-section {
+      margin-bottom: 50px;
+    }
+
+    footer {
+      background: linear-gradient(180deg, #f8f8f8 0%, #ffffff 100%);
+      border-top: 3px solid #d4af37;
+      padding: 20px;
+      text-align: center;
+      margin-top: 50px;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+    }
+
+    footer p {
+      color: #4a4a4a;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    @media (max-width: 768px) {
+      .main-white { 
+        padding: 20px; 
+        margin: 20px 10px; 
+        border-radius: 15px; 
+      }
+      .title-overlay h1 { font-size: 32px; }
+      .match-title { font-size: 18px; }
+      .escudo { width: 70px; height: 70px; }
+      .nav-tabs { flex-wrap: wrap; }
+      .nav-tabs button { padding: 10px 20px; font-size: 14px; }
+      .match-center { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="banner-container">
+      <img src="img/torneo-banner.png" alt="Cufa's Cup">
+      <div class="title-overlay">
+        <h1>🏆 Cufa's Cup</h1>
+      </div>
+    </div>
+    <div class="nav-tabs">
+      <button onclick="location.href='index.html'">Fechas</button>
+      <button onclick="location.href='tabla.html'">Tabla</button>
+      <button class="active" onclick="location.href='eliminatoria.html'">Fase Eliminatoria</button>
+    </div>
+  </header>
+
+  <main class="container main-white">
+    <section id="eliminatoria-container">
+      <div id="cuartos-section" class="fase-section"></div>
+      <div id="semis-section" class="fase-section"></div>
+      <div id="final-section" class="fase-section"></div>
+      
+      <div id="campeon-container" class="campeon-container" style="display: none;">
+        <div class="campeon-card">
+          <div class="campeon-title">🏆 ¡CAMPEÓN! 🏆</div>
+          <img id="campeon-escudo" class="campeon-escudo" src="" alt="Campeón">
+          <div id="campeon-nombre" class="campeon-nombre"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>🏆 Cufa's Cup - Datos actualizados desde Google Sheets</p>
+  </footer>
+
+  <script>
+    const apiKey = "AIzaSyAxkU2HSkXipa5EzqRO81DFjIoTd-KRY7o";
+    const sheetId = "1jwbZduTFeHkDOO7uUOo4dhcQDbmoeFukQMDMY7bxs8g";
+    const range = "A:M";
+    const url = `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${range}?key=${apiKey}`;
+
+    async function cargarDatos() {
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        const filas = data.values.slice(1);
+        procesarEliminatorias(filas);
+      } catch (err) {
+        console.error("Error al cargar datos:", err);
+      }
+    }
+
+    function getEscudo(nombre) {
+      if (!nombre) return "img/placeholder.png";
+      return `img/Escudos/${nombre.trim()}.png`;
+    }
+
+    function procesarEliminatorias(filas) {
+      // PASO 1: Calcular clasificados de grupos
+      const grupos = { A: {}, B: {}, C: {}, D: {} };
+
+      filas.forEach(f => {
+        const [, , , eq1, , eq2, , grupo] = f;
+        if (!grupo) return;
+        const G = grupo.trim().toUpperCase();
+        if (!grupos[G]) grupos[G] = {};
+        if (eq1) grupos[G][eq1] ||= { pts: 0, pj: 0, gf: 0, gc: 0 };
+        if (eq2) grupos[G][eq2] ||= { pts: 0, pj: 0, gf: 0, gc: 0 };
+      });
+
+      filas.forEach(f => {
+        const [, , , eq1, g1, eq2, g2, grupo] = f;
+        if (!grupo || g1 === "" || g2 === "") return;
+        const G = grupo.trim().toUpperCase();
+        const gl = parseInt(g1);
+        const gv = parseInt(g2);
+        grupos[G][eq1].pj++;
+        grupos[G][eq2].pj++;
+        grupos[G][eq1].gf += gl;
+        grupos[G][eq1].gc += gv;
+        grupos[G][eq2].gf += gv;
+        grupos[G][eq2].gc += gl;
+        if (gl > gv) grupos[G][eq1].pts += 3;
+        else if (gl < gv) grupos[G][eq2].pts += 3;
+        else {
+          grupos[G][eq1].pts++;
+          grupos[G][eq2].pts++;
+        }
+      });
+
+      const clasificados = {};
+      Object.keys(grupos).forEach(G => {
+        const equipos = Object.entries(grupos[G])
+          .map(([nombre, e]) => ({
+            nombre,
+            pts: e.pts,
+            dg: e.gf - e.gc,
+            gf: e.gf
+          }))
+          .sort((a, b) => b.pts - a.pts || b.dg - a.dg || b.gf - a.gf);
+        clasificados[G] = equipos;
+      });
+
+      // PASO 2: Leer TODOS los partidos y calcular ganadores EN ORDEN
+      const partidosCuartos = [];
+      const partidosSemis = [];
+      const partidoFinal = [];
+
+      filas.forEach(f => {
+        const fase = f[8];
+        if (!fase) return;
+        
+        const faseNorm = fase.trim().toLowerCase();
+        let eq3 = f[9] ? f[9].trim() : "";
+        let eq4 = f[11] ? f[11].trim() : "";
+        const g3 = f[10];
+        const g4 = f[12];
+
+        // Reemplazar códigos de clasificación de grupos (A1, B2, etc.)
+        const reemplazarGrupo = (codigo) => {
+          const match = codigo.match(/^([ABCD])([12])$/i);
+          if (!match) return codigo;
+          const [, grupo, pos] = match;
+          const idx = parseInt(pos) - 1;
+          return clasificados[grupo.toUpperCase()]?.[idx]?.nombre || codigo;
+        };
+
+        eq3 = reemplazarGrupo(eq3);
+        eq4 = reemplazarGrupo(eq4);
+
+        const partido = { 
+          fase, 
+          eq3Original: f[9] ? f[9].trim() : "",
+          eq4Original: f[11] ? f[11].trim() : "",
+          eq3, 
+          eq4, 
+          g3: g3 || "", 
+          g4: g4 || "", 
+          ganador: null 
+        };
+
+        // Calcular ganador
+        if (g3 !== "" && g3 !== undefined && g4 !== "" && g4 !== undefined) {
+          const gol3 = parseInt(g3);
+          const gol4 = parseInt(g4);
+          if (gol3 > gol4) partido.ganador = eq3;
+          else if (gol4 > gol3) partido.ganador = eq4;
+        }
+
+        // Clasificar por fase
+        if (faseNorm.includes("4tos") || faseNorm.includes("cuartos")) {
+          partidosCuartos.push(partido);
+        } else if (faseNorm.includes("semi")) {
+          partidosSemis.push(partido);
+        } else if (faseNorm.includes("final")) {
+          partidoFinal.push(partido);
+        }
+      });
+
+      // PASO 3: Procesar EN CASCADA - primero cuartos, luego semis, luego final
+      
+      // 3A: Resolver SEMIS usando ganadores de CUARTOS
+      partidosSemis.forEach(pSemi => {
+        // Para cada equipo en semifinal, verificar si es una referencia a cuartos
+        partidosCuartos.forEach((pCuarto, idxCuarto) => {
+          if (!pCuarto.ganador) return;
+          
+          const letra = String.fromCharCode(65 + idxCuarto); // A, B, C, D
+          const referencias = [
+            `semi_${letra}`,
+            `semi_${letra.toLowerCase()}`,
+            `Semi_${letra}`,
+            `SEMI_${letra}`,
+            letra
+          ];
+          
+          if (referencias.some(ref => ref === pSemi.eq3Original)) {
+            pSemi.eq3 = pCuarto.ganador;
+          }
+          if (referencias.some(ref => ref === pSemi.eq4Original)) {
+            pSemi.eq4 = pCuarto.ganador;
+          }
+        });
+        
+        // Recalcular ganador de semi con equipos reales
+        if (pSemi.g3 !== "" && pSemi.g3 !== undefined && pSemi.g4 !== "" && pSemi.g4 !== undefined) {
+          const gol3 = parseInt(pSemi.g3);
+          const gol4 = parseInt(pSemi.g4);
+          if (gol3 > gol4) pSemi.ganador = pSemi.eq3;
+          else if (gol4 > gol3) pSemi.ganador = pSemi.eq4;
+        }
+      });
+
+      // 3B: Resolver FINAL usando ganadores de SEMIS
+      partidoFinal.forEach(pFinal => {
+        // Para cada equipo en final, verificar si es una referencia a semis
+        partidosSemis.forEach((pSemi, idxSemi) => {
+          if (!pSemi.ganador) return;
+          
+          const letraMinus = String.fromCharCode(97 + idxSemi); // a, b
+          const letraMayus = letraMinus.toUpperCase(); // A, B
+          const referencias = [
+            `ganador_${letraMinus}`,
+            `ganador_${letraMayus}`,
+            `Ganador_${letraMayus}`,
+            `GANADOR_${letraMayus}`,
+            `semi_${letraMayus}`,
+            `semi_${letraMinus}`,
+            letraMayus,
+            letraMinus
+          ];
+          
+          if (referencias.some(ref => ref === pFinal.eq3Original)) {
+            pFinal.eq3 = pSemi.ganador;
+          }
+          if (referencias.some(ref => ref === pFinal.eq4Original)) {
+            pFinal.eq4 = pSemi.ganador;
+          }
+        });
+        
+        // Recalcular ganador de final con equipos reales
+        if (pFinal.g3 !== "" && pFinal.g3 !== undefined && pFinal.g4 !== "" && pFinal.g4 !== undefined) {
+          const gol3 = parseInt(pFinal.g3);
+          const gol4 = parseInt(pFinal.g4);
+          if (gol3 > gol4) pFinal.ganador = pFinal.eq3;
+          else if (gol4 > gol3) pFinal.ganador = pFinal.eq4;
+        }
+      });
+
+      // PASO 5: Renderizar
+      renderFase("cuartos-section", "⚽ Cuartos de Final", partidosCuartos);
+      renderFase("semis-section", "🔥 Semifinales", partidosSemis);
+      renderFase("final-section", "🏆 GRAN FINAL", partidoFinal);
+
+      // PASO 6: Mostrar campeón
+      if (partidoFinal.length > 0 && partidoFinal[0].ganador) {
+        mostrarCampeon(partidoFinal[0].ganador);
+      }
+    }
+
+    function renderFase(containerId, titulo, partidos) {
+      const container = document.getElementById(containerId);
+      if (!partidos || partidos.length === 0) {
+        container.innerHTML = "";
+        return;
+      }
+
+      let html = `
+        <div class="fecha-header">
+          <h2>${titulo}</h2>
+        </div>
+        <div class="partidos-grid">
+      `;
+
+      partidos.forEach(p => {
+        const escudo3 = getEscudo(p.eq3);
+        const escudo4 = getEscudo(p.eq4);
+        
+        let cardClass = "partido-card";
+        if (p.ganador === p.eq3) cardClass += " ganador-izq";
+        else if (p.ganador === p.eq4) cardClass += " ganador-der";
+
+        html += `
+          <div class="${cardClass}">
+            <div class="meta-row">
+              <div>Fase: <strong>${p.fase || "-"}</strong></div>
+              ${p.ganador ? `<div>🏆 Ganador: <strong>${p.ganador}</strong></div>` : ''}
+            </div>
+            <div class="match-center">
+              <div class="team-left">
+                <img class="escudo" src="${escudo3}" alt="${p.eq3 || 'Equipo'}" onerror="this.src='img/placeholder.png'">
+                <div class="team-name">${p.eq3 || 'TBD'}</div>
+              </div>
+              <div class="match-title">VS</div>
+              <div class="team-right">
+                <img class="escudo" src="${escudo4}" alt="${p.eq4 || 'Equipo'}" onerror="this.src='img/placeholder.png'">
+                <div class="team-name">${p.eq4 || 'TBD'}</div>
+              </div>
+            </div>
+            <div class="score-row">
+              <div class="score-left">${p.g3 || "-"}</div>
+              <div class="score-sep">-</div>
+              <div class="score-right">${p.g4 || "-"}</div>
+            </div>
+          </div>
+        `;
+      });
+
+      html += "</div>";
+      container.innerHTML = html;
+    }
+
+    function mostrarCampeon(nombre) {
+      const campeonContainer = document.getElementById("campeon-container");
+      const campeonEscudo = document.getElementById("campeon-escudo");
+      const campeonNombre = document.getElementById("campeon-nombre");
+      
+      campeonContainer.style.display = "block";
+      campeonEscudo.src = getEscudo(nombre);
+      campeonEscudo.alt = nombre;
+      campeonNombre.textContent = nombre;
+    }
+
+    cargarDatos();
+  </script>
+</body>
+</html>

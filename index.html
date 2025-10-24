@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🏆 Cufa's Cup - Partidos</title>
+  <style>
+    /* ===== CUFA'S CUP - DISEÑO BLANCO, GRIS Y DORADO ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e8e8e8 0%, #f5f5f5 50%, #e0e0e0 100%);
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      min-height: 100vh;
+      color: #2c2c2c;
+    }
+
+    .header {
+      background: linear-gradient(180deg, #ffffff 0%, #f8f8f8 100%);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      border-bottom: 3px solid #d4af37;
+    }
+
+    .banner-container {
+      position: relative;
+      width: 100%;
+      max-height: 200px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+      padding: 20px;
+    }
+
+    .banner-container img {
+      max-width: 100%;
+      height: auto;
+      opacity: 0.3;
+    }
+
+    .title-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 2;
+    }
+
+    .title-overlay h1 {
+      font-size: 48px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #d4af37 0%, #f4d03f 50%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+      letter-spacing: 2px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px;
+      background: #ffffff;
+    }
+
+    .nav-tabs button {
+      padding: 12px 30px;
+      font-size: 16px;
+      font-weight: 700;
+      border: 2px solid #d4af37;
+      background: #ffffff;
+      color: #2c2c2c;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-tabs button:hover {
+      background: linear-gradient(135deg, #d4af37, #f4d03f);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(212,175,55,0.4);
+    }
+
+    .nav-tabs button.active {
+      background: linear-gradient(135deg, #d4af37, #f4d03f);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(212,175,55,0.5);
+    }
+
+    .main-white {
+      max-width: 1200px;
+      margin: 40px auto;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      border: 3px solid #d4af37;
+    }
+
+    .fecha-header {
+      background: linear-gradient(135deg, #d4af37 0%, #f4d03f 50%, #d4af37 100%);
+      color: #ffffff;
+      padding: 15px 20px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      box-shadow: 0 6px 20px rgba(212,175,55,0.3);
+      text-align: center;
+    }
+
+    .fecha-header h2 {
+      font-size: 28px;
+      font-weight: 900;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .partidos-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .partido-card {
+      border: 3px solid #d4af37;
+      border-radius: 20px;
+      padding: 25px;
+      background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .partido-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(212,175,55,0.3);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      color: #4a4a4a;
+      margin-bottom: 12px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .meta-row strong {
+      color: #d4af37;
+      font-weight: 800;
+    }
+
+    .escenario-row {
+      text-align: center;
+      color: #4a4a4a;
+      margin-bottom: 18px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .escenario-row strong {
+      color: #d4af37;
+    }
+
+    .match-center {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px 0;
+    }
+
+    .match-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: #2c2c2c;
+      text-align: center;
+      flex: 1;
+      background: linear-gradient(135deg, #d4af37, #f4d03f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .escudo {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #f5f5f5;
+      padding: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      border: 2px solid #d4af37;
+      transition: all 0.3s ease;
+    }
+
+    .escudo:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(212,175,55,0.4);
+    }
+
+    .score-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 18px;
+      gap: 25px;
+    }
+
+    .score-left, .score-right {
+      background: linear-gradient(135deg, #d4af37, #f4d03f);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 22px;
+      padding: 10px 24px;
+      border-radius: 10px;
+      min-width: 60px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(212,175,55,0.3);
+    }
+
+    .score-sep {
+      font-size: 24px;
+      color: #2c2c2c;
+      font-weight: 900;
+    }
+
+    footer {
+      background: linear-gradient(180deg, #f8f8f8 0%, #ffffff 100%);
+      border-top: 3px solid #d4af37;
+      padding: 20px;
+      text-align: center;
+      margin-top: 50px;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+    }
+
+    footer p {
+      color: #4a4a4a;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    @media (max-width: 768px) {
+      .main-white { 
+        padding: 20px; 
+        margin: 20px 10px; 
+        border-radius: 15px; 
+      }
+      .title-overlay h1 { font-size: 32px; }
+      .match-title { font-size: 18px; }
+      .escudo { width: 70px; height: 70px; }
+      .nav-tabs { flex-wrap: wrap; }
+      .nav-tabs button { padding: 10px 20px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="banner-container">
+      <img src="img/torneo-banner.png" alt="Cufa's Cup">
+      <div class="title-overlay">
+        <h1>🏆 Cufa's Cup</h1>
+      </div>
+    </div>
+    <div class="nav-tabs">
+      <button class="active" onclick="location.href='index.html'">Fechas</button>
+      <button onclick="location.href='tabla.html'">Tabla</button>
+      <button onclick="location.href='eliminatoria.html'">Fase Eliminatoria</button>
+    </div>
+  </header>
+
+  <main class="container main-white">
+    <section id="fixture-container">
+      <div class="fecha-group">
+        <div class="fecha-header">
+          <h2>📅 Próximos y Jugados</h2>
+        </div>
+        <div id="partidos" class="partidos-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>⚽ Cufa's Cup - Datos actualizados desde Google Sheets</p>
+  </footer>
+
+  <script>
+    const apiKey = "AIzaSyAxkU2HSkXipa5EzqRO81DFjIoTd-KRY7o";
+    const sheetId = "1jwbZduTFeHkDOO7uUOo4dhcQDbmoeFukQMDMY7bxs8g";
+    const range = "A:H";
+    const url = `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${range}?key=${apiKey}`;
+
+    async function cargarDatos() {
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        const filas = data.values.slice(1);
+        if (document.getElementById("partidos")) mostrarPartidos(filas);
+      } catch (err) {
+        console.error("Error al cargar datos:", err);
+      }
+    }
+
+    // Usa directamente el nombre del participante como archivo .png
+    function getEscudo(nombre) {
+      if (!nombre) return "img/placeholder.png";
+      return `img/Escudos/${nombre.trim()}.png`;
+    }
+
+    function mostrarPartidos(filas) {
+      const container = document.getElementById("partidos");
+      container.innerHTML = "";
+
+      filas.forEach(f => {
+        const [escenario, fecha, partido, eq1, g1, eq2, g2, grupo] = f;
+        if (!eq1 && !eq2) return;
+
+        const escudo1 = getEscudo(eq1);
+        const escudo2 = getEscudo(eq2);
+
+        const card = document.createElement("div");
+        card.classList.add("partido-card");
+        card.innerHTML = `
+          <div class="meta-row">
+            <div>Fecha: <strong>${fecha || "-"}</strong></div>
+            <div>Grupo: <strong>${grupo?.toUpperCase() || "-"}</strong></div>
+          </div>
+          <div class="escenario-row">Escenario: <strong>${escenario || "-"}</strong></div>
+          <div class="match-center">
+            <img class="escudo" src="${escudo1}" alt="${eq1 || 'Equipo'}" onerror="this.src='img/placeholder.png'">
+            <div class="match-title">${partido || `${eq1 || 'TBD'} vs ${eq2 || 'TBD'}`}</div>
+            <img class="escudo" src="${escudo2}" alt="${eq2 || 'Equipo'}" onerror="this.src='img/placeholder.png'">
+          </div>
+          <div class="score-row">
+            <div class="score-left">${g1 || "-"}</div>
+            <div class="score-sep">-</div>
+            <div class="score-right">${g2 || "-"}</div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    cargarDatos();
+  </script>
+</body>
+</html>
